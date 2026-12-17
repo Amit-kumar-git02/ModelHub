@@ -1,9 +1,9 @@
 <p align="center">
-  <img src="./assets/banner.png" alt="Algoline" width="100%" />
+  <img src="./assets/banner.png" alt="ModelHub" width="100%" />
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/spaces/Al1Abdullah/AutoML">
+  <a href="https://github.com/Amit-kumar-git02/ModelHub">
     <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=500&size=20&duration=3000&pause=1000&color=A78BFA&center=true&vCenter=true&width=520&height=36&lines=From+Raw+Data+to+Deployed+Model+in+Minutes;Train+%C2%B7+Compare+%C2%B7+Tune+%C2%B7+Export;No+Notebooks.+No+Boilerplate.+Just+Results." alt="Slogan" />
   </a>
 </p>
@@ -14,7 +14,7 @@
   <a href="https://pycaret.org"><img src="https://img.shields.io/badge/PyCaret-3.3-818cf8?style=flat-square" alt="PyCaret" /></a>
   <a href="https://optuna.org"><img src="https://img.shields.io/badge/Optuna-3.5+-a78bfa?style=flat-square" alt="Optuna" /></a>
   <a href="https://docker.com"><img src="https://img.shields.io/badge/Docker-Ready-c4b5fd?style=flat-square&logo=docker&logoColor=white" alt="Docker" /></a>
-  <a href="https://github.com/Al1Abdullah/Algoline/actions"><img src="https://img.shields.io/github/actions/workflow/status/Al1Abdullah/Algoline/ci.yml?branch=main&style=flat-square&label=CI" alt="CI" /></a>
+  <a href="https://github.com/Amit-kumar-git02/ModelHub/actions"><img src="https://img.shields.io/github/actions/workflow/status/Amit-kumar-git02/ModelHub/ci.yml?branch=main&style=flat-square&label=CI" alt="CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-4f46e5?style=flat-square" alt="License" /></a>
 </p>
 
@@ -24,7 +24,7 @@
 
 | Section | Description |
 |:--|:--|
-| [Overview](#overview) | What Algoline does and how it works |
+| [Overview](#overview) | What ModelHub does and how it works |
 | [Getting Started](#getting-started) | Local setup and Docker instructions |
 | [Platform Walkthrough](#platform-walkthrough) | Data ingestion, exploration, training, tuning, export |
 | [Supported Algorithms](#supported-algorithms) | Classification and regression models |
@@ -37,7 +37,7 @@
 
 ## Overview
 
-Algoline is a web-based machine learning platform that takes a raw dataset and turns it into a deployable model pipeline, entirely in the browser. There is no notebook to configure, no boilerplate to write, and no environment to set up. You upload a file, explore the data through interactive visualizations, train and compare models with a single click, optionally tune with Bayesian optimization, and download a production-ready `.pkl` file.
+ModelHub is a web-based machine learning platform that takes a raw dataset and turns it into a deployable model pipeline, entirely in the browser. There is no notebook to configure, no boilerplate to write, and no environment to set up. You upload a file, explore the data through interactive visualizations, train and compare models with a single click, optionally tune with Bayesian optimization, and download a production-ready `.pkl` file.
 
 Under the hood, a FastAPI server handles all computation. PyCaret orchestrates model comparison across scikit-learn, XGBoost, LightGBM, and CatBoost. Optuna drives hyperparameter search. Plotly renders every chart. The frontend is vanilla HTML, CSS, and JavaScript with zero build dependencies. The whole thing ships as a Docker container.
 
@@ -49,8 +49,8 @@ Under the hood, a FastAPI server handles all computation. PyCaret orchestrates m
 ### Local Setup
 
 ```bash
-git clone https://github.com/Al1Abdullah/Algoline.git
-cd Algoline
+git clone https://github.com/Amit-kumar-git02/ModelHub.git
+cd ModelHub
 pip install -r requirements.txt
 python main.py
 ```
@@ -60,8 +60,8 @@ The server starts at `http://localhost:7860`.
 ### Docker
 
 ```bash
-docker build -t algoline .
-docker run -p 7860:7860 algoline
+docker build -t modelhub .
+docker run -p 7860:7860 modelhub
 ```
 
 <br>
@@ -70,7 +70,7 @@ docker run -p 7860:7860 algoline
 
 ### Data Ingestion and Profiling
 
-Drop a CSV, TSV, or Excel file into the upload zone. Algoline parses it on the spot and returns four headline metrics (rows, columns, missing values, duplicates), a full statistical breakdown, inferred column types, and automated quality insights. These insights flag class imbalance, high-cardinality categoricals, constant columns, correlated features, and missing value patterns before you even ask. Select a target column and the system infers whether you are working on classification or regression.
+Drop a CSV, TSV, or Excel file into the upload zone. ModelHub parses it on the spot and returns four headline metrics (rows, columns, missing values, duplicates), a full statistical breakdown, inferred column types, and automated quality insights. These insights flag class imbalance, high-cardinality categoricals, constant columns, correlated features, and missing value patterns before you even ask. Select a target column and the system infers whether you are working on classification or regression.
 
 ### Exploratory Analysis
 
@@ -111,7 +111,7 @@ Three tuning strategies are available after initial training:
 | **Random Search** | scikit-learn | Broad exploration |
 | **Grid Search** | scikit-learn | Exhaustive evaluation |
 
-If the tuned model does not outperform the original, Algoline preserves the original automatically.
+If the tuned model does not outperform the original, ModelHub preserves the original automatically.
 
 ### Export
 
@@ -228,7 +228,7 @@ flowchart TD
 ### Project Structure
 
 ```
-algoline/
+modelhub/
 ├── .github/
 │   └── workflows/
 │       └── ci.yml                  CI pipeline (lint, validate, build, smoke test)
@@ -340,7 +340,7 @@ The CI pipeline ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs on
 
 ## Contributing
 
-Contributions are welcome. If you find a bug or want to suggest a feature, please [open an issue](https://github.com/Al1Abdullah/Algoline/issues). For code contributions, fork the repository, create a feature branch, and submit a pull request.
+Contributions are welcome. If you find a bug or want to suggest a feature, please [open an issue](https://github.com/Amit-kumar-git02/ModelHub/issues). For code contributions, fork the repository, create a feature branch, and submit a pull request.
 
 ## License
 

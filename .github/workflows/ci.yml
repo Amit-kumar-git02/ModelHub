@@ -56,11 +56,11 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build image
-        run: docker build -t algoline:ci .
+        run: docker build -t modelhub:ci .
 
       - name: Smoke test
         run: |
-          docker run -d --name algoline-test -p 7860:7860 algoline:ci
+          docker run -d --name modelhub-test -p 7860:7860 modelhub:ci
           sleep 10
-          curl -f http://localhost:7860/ || (docker logs algoline-test && exit 1)
-          docker stop algoline-test
+          curl -f http://localhost:7860/ || (docker logs modelhub-test && exit 1)
+          docker stop modelhub-test

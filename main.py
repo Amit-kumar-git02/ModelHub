@@ -1,4 +1,4 @@
-"""Algoline — Automated Machine Learning Platform"""
+"""ModelHub — Automated Machine Learning Platform"""
 
 import warnings
 from fastapi import FastAPI
@@ -15,7 +15,7 @@ from app.routes.export import router as export_router
 
 warnings.filterwarnings("ignore")
 
-app = FastAPI(title="Algoline")
+app = FastAPI(title="ModelHub")
 app.mount("/static", StaticFiles(directory="static"), name="static")
 
 app.include_router(data_router)
